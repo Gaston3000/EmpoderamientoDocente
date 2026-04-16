@@ -13,7 +13,7 @@ const HEADLINE_PARTS: HeadlinePart[] = [
   { text: 'Catorce voces', italic: true },
   { text: 'que iluminan', italic: false },
   { text: 'el pensamiento matemático', italic: false, highlight: true, group: true },
-  { text: 'en Latinoamérica.', italic: true },
+  { text: 'en Latinoamérica.', italic: true, group: true },
 ];
 
 const COUNTRY_DOTS = [
@@ -198,9 +198,16 @@ export function Hero() {
           ref={leadRef}
           className="font-body text-[16px] md:text-[17.5px] leading-[1.6] text-ink-muted max-w-[58ch]"
         >
-          Empoderamiento Docente es una consultora académica dedicada a la formación continua
-          de profesores de matemática. Nuestro equipo reúne investigación, diseño didáctico y
-          acompañamiento en aula en cinco países de Latinoamérica.
+          Empoderamiento Docente es una{' '}
+          <strong className="font-medium text-ink">consultora académica</strong> dedicada a la{' '}
+          <strong className="font-medium text-ink">
+            formación continua de profesores de matemática
+          </strong>
+          . Nuestro equipo reúne{' '}
+          <strong className="font-medium text-ink">
+            investigación, diseño didáctico y acompañamiento en aula
+          </strong>{' '}
+          en <strong className="font-medium text-ink">cinco países de Latinoamérica</strong>.
         </p>
 
         <div
