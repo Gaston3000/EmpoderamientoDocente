@@ -43,6 +43,8 @@ export function Hero() {
         });
         const wordsEls = headlineRef.current?.querySelectorAll('.word-inner');
         if (wordsEls) gsap.set(wordsEls, { yPercent: 0 });
+        const highlightEls = headlineRef.current?.querySelectorAll('.headline-highlight');
+        if (highlightEls) gsap.set(highlightEls, { clipPath: 'none', opacity: 1 });
         return;
       }
 
@@ -69,6 +71,16 @@ export function Hero() {
           { yPercent: 112 },
           { yPercent: 0, duration: 0.95, stagger: 0.035, ease: 'power3.out' },
           0.3,
+        );
+      }
+
+      const highlights = headlineRef.current?.querySelectorAll('.headline-highlight');
+      if (highlights && highlights.length) {
+        tl.fromTo(
+          highlights,
+          { clipPath: 'inset(0 100% 0 0)', opacity: 0 },
+          { clipPath: 'inset(0 0% 0 0)', opacity: 1, duration: 0.9, ease: 'power2.out' },
+          0.55,
         );
       }
 
@@ -162,23 +174,33 @@ export function Hero() {
                 style={{ lineHeight: 1.02 }}
               >
                 <span
-                  className={`word-inner inline-block ${part.italic ? 'italic' : ''} ${
-                    part.highlight ? 'relative' : ''
-                  }`}
+                  className={`word-inner inline-block ${part.italic ? 'italic' : ''}`}
                   style={{ fontWeight: part.highlight ? 400 : 300 }}
                 >
                   {word}
-                  {part.highlight && (
-                    <span
-                      className="absolute left-0 right-0 bottom-[0.08em] h-[0.3em] bg-amber/20 -z-10"
-                      aria-hidden="true"
-                    />
-                  )}
                 </span>
               </span>
               {wi < words.length - 1 ? '\u00A0' : ''}
             </Fragment>
           ));
+
+          if (part.highlight) {
+            const wrapClass = part.group
+              ? 'relative inline-block whitespace-nowrap'
+              : 'relative inline-block';
+            return (
+              <Fragment key={pi}>
+                <span className={wrapClass}>
+                  {wordEls}
+                  <span
+                    className="headline-highlight absolute left-0 right-0 bottom-[0.22em] h-[0.32em] bg-amber/20 -z-10 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                </span>
+                {pi < HEADLINE_PARTS.length - 1 ? ' ' : ''}
+              </Fragment>
+            );
+          }
 
           return (
             <Fragment key={pi}>

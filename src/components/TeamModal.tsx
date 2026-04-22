@@ -251,120 +251,148 @@ export function TeamModal({ openContext, total, onClose }: TeamModalProps) {
           if (e.target === e.currentTarget) triggerClose();
         }}
       >
-        <div className="min-h-full flex items-start md:items-center justify-center px-4 md:px-10 py-10 md:py-16">
+        <div className="min-h-full flex items-start md:items-center justify-center px-4 md:px-10 py-6 md:py-10">
           <div
             ref={sheetRef}
-            className="relative w-full max-w-[1080px] bg-paper border border-hairline shadow-[0_40px_80px_-20px_rgba(10,10,10,0.25)]"
+            className="relative w-full max-w-[1040px] bg-paper border border-hairline shadow-[0_40px_80px_-20px_rgba(10,10,10,0.25)] flex flex-col max-h-[calc(100dvh-2rem)] md:max-h-[calc(100dvh-3rem)] overflow-hidden"
           >
             {/* Header */}
-            <header className="flex items-center justify-between px-6 md:px-8 py-4 border-b border-hairline">
+            <header className="flex items-center justify-between px-5 md:px-7 py-3 border-b border-hairline flex-shrink-0">
               <button
                 ref={closeBtnRef}
                 onClick={triggerClose}
                 aria-label="Cerrar"
-                className="group flex items-center gap-3 text-ink hover:text-amber transition-colors"
+                className="group flex items-center gap-2.5 text-ink hover:text-amber transition-colors"
               >
-                <span className="relative inline-flex items-center justify-center w-7 h-7 rounded-full border border-ink/20 group-hover:border-amber transition-colors">
-                  <svg viewBox="0 0 24 24" className="w-3 h-3" fill="none" aria-hidden="true">
+                <span className="relative inline-flex items-center justify-center w-6 h-6 rounded-full border border-ink/20 group-hover:border-amber transition-colors">
+                  <svg viewBox="0 0 24 24" className="w-2.5 h-2.5" fill="none" aria-hidden="true">
                     <path d="M4 4L20 20M20 4L4 20" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                   </svg>
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.22em]">Cerrar</span>
+                <span className="font-mono text-[9.5px] uppercase tracking-[0.22em]">Cerrar</span>
               </button>
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-muted">
+              <span className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-ink-muted">
                 {String(openContext.index).padStart(2, '0')} <span className="opacity-40">/</span> {String(total).padStart(2, '0')}
               </span>
             </header>
 
-            {/* Body */}
-            <div className="grid grid-cols-1 md:grid-cols-[0.95fr_1fr]">
-              {/* Photo slot — the morph clone lands here */}
+            {/* Body — editorial 2-col. No internal scroll; content always fits via compact rhythm + responsive credentials. */}
+            <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-[minmax(0,0.72fr)_minmax(0,1fr)] overflow-hidden">
+              {/* Photo slot — morph clone lands here. Stretches to match content column height on desktop. */}
               <div
                 ref={photoSlotRef}
-                className="relative bg-paper-deep overflow-hidden aspect-[4/5]"
+                className="relative bg-paper-deep overflow-hidden aspect-[4/5] md:aspect-auto md:h-full"
                 aria-hidden="true"
               />
 
-              <div
-                ref={contentRef}
-                className="px-6 md:px-10 py-8 md:py-10 space-y-5"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex items-center justify-center px-2 py-1 bg-ink text-paper font-mono text-[10px] uppercase tracking-[0.22em]">
-                    {member.countryCode}
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-muted">
-                    {tierLabel(member.tier)} · {member.country}
-                  </span>
-                </div>
-
-                <h2
-                  id="modal-name"
-                  className="font-display font-normal leading-[0.98] text-ink"
-                  style={{ fontSize: 'clamp(34px, 4.4vw, 58px)', letterSpacing: '-0.01em' }}
+              {/* Content column */}
+              <div className="relative md:border-l md:border-hairline md:min-h-0 md:overflow-hidden">
+                {/* Ambient tier glyph — watermark tied to the section the member belongs to */}
+                <span
+                  className="pointer-events-none absolute select-none hidden md:block font-display font-extralight text-ink"
+                  style={{
+                    top: 0,
+                    right: 0,
+                    fontSize: '200px',
+                    lineHeight: 0.82,
+                    opacity: 0.04,
+                    transform: 'translate(18%, -10%)',
+                  }}
+                  aria-hidden="true"
                 >
-                  {member.name}
-                </h2>
+                  {tierGlyph(member.tier)}
+                </span>
 
-                <p className="font-body text-[12px] uppercase tracking-[0.18em] text-ink">
-                  {member.role}
-                </p>
-
-                <div className="h-px bg-hairline" />
-
-                <p className="font-body text-[15px] md:text-[16px] leading-[1.65] text-ink-muted">
-                  {member.bio}
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
-                  <div className="space-y-2">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-muted block">
-                      Formación
+                <div
+                  ref={contentRef}
+                  className="relative px-5 md:px-8 lg:px-10 py-5 md:py-6 space-y-3 md:space-y-[14px]"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span className="inline-flex items-center justify-center px-1.5 py-0.5 bg-ink text-paper font-mono text-[9.5px] uppercase tracking-[0.22em]">
+                      {member.countryCode}
                     </span>
-                    <ul className="space-y-1.5">
-                      {member.credentials.map((c, i) => (
-                        <li
-                          key={i}
-                          className="font-body text-[13.5px] text-ink leading-[1.5] pl-3 relative before:content-[''] before:absolute before:left-0 before:top-[0.65em] before:w-1.5 before:h-px before:bg-amber"
-                        >
-                          {c}
-                        </li>
-                      ))}
-                    </ul>
+                    <span className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-ink-muted">
+                      {tierLabel(member.tier)} · {member.country}
+                    </span>
                   </div>
 
-                  <div className="space-y-2">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-muted block">
-                      Especialidad
-                    </span>
-                    <p className="font-body text-[13.5px] text-ink leading-[1.5]">
-                      {member.specialty}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="pt-2">
-                  <a
-                    href={member.linkedin}
-                    className="group inline-flex items-center gap-3 px-5 py-3 bg-ink text-paper font-mono text-[10px] uppercase tracking-[0.22em] hover:bg-amber transition-colors"
-                    aria-label={`Ver perfil de ${member.name} en LinkedIn`}
+                  <h2
+                    id="modal-name"
+                    className="font-display font-normal leading-[1.02] text-ink"
+                    style={{ fontSize: 'clamp(22px, 2.4vw, 34px)', letterSpacing: '-0.012em' }}
                   >
-                    Ver en LinkedIn
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      fill="none"
-                      aria-hidden="true"
+                    {member.name}
+                  </h2>
+
+                  <p className="font-body text-[10.5px] uppercase tracking-[0.2em] text-ink leading-[1.35]">
+                    {member.role}
+                  </p>
+
+                  <div className="flex items-center gap-3">
+                    <span className="h-px w-7 bg-ink" aria-hidden="true" />
+                    <span className="font-mono text-[8.5px] uppercase tracking-[0.28em] text-ink-muted">
+                      Semblanza
+                    </span>
+                  </div>
+
+                  <p className="font-body text-[13px] leading-[1.55] text-ink-muted">
+                    {member.bio}
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 pt-3 border-t border-hairline">
+                    <div className="space-y-1.5 sm:col-span-2 md:col-span-2">
+                      <span className="font-mono text-[8.5px] uppercase tracking-[0.28em] text-ink-muted block">
+                        Formación
+                      </span>
+                      <ul
+                        className={`space-y-1 ${
+                          member.credentials.length >= 4 ? 'sm:columns-2 sm:gap-x-6' : ''
+                        }`}
+                      >
+                        {member.credentials.map((c, i) => (
+                          <li
+                            key={i}
+                            className="font-body text-[11.5px] text-ink leading-[1.45] pl-3.5 relative break-inside-avoid before:content-[''] before:absolute before:left-0 before:top-[0.65em] before:w-2 before:h-px before:bg-amber"
+                          >
+                            {c}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="space-y-1.5 sm:col-span-2 md:col-span-2">
+                      <span className="font-mono text-[8.5px] uppercase tracking-[0.28em] text-ink-muted block">
+                        Especialidad
+                      </span>
+                      <p className="font-body text-[11.5px] text-ink leading-[1.45]">
+                        {member.specialty}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-0.5">
+                    <a
+                      href={member.linkedin}
+                      className="group inline-flex items-center gap-2.5 px-3.5 py-2 bg-ink text-paper font-mono text-[9.5px] uppercase tracking-[0.22em] hover:bg-amber transition-colors duration-300"
+                      aria-label={`Ver perfil de ${member.name} en LinkedIn`}
                     >
-                      <path
-                        d="M7 17L17 7M17 7H9M17 7V15"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </a>
+                      Ver en LinkedIn
+                      <svg
+                        viewBox="0 0 24 24"
+                        className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M7 17L17 7M17 7H9M17 7V15"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -402,5 +430,16 @@ function tierLabel(tier: TeamMember['tier']): string {
       return 'Liderazgo';
     case 'facilitacion':
       return 'Facilitación';
+  }
+}
+
+function tierGlyph(tier: TeamMember['tier']): string {
+  switch (tier) {
+    case 'direccion':
+      return 'Σ';
+    case 'lideres':
+      return '∫';
+    case 'facilitacion':
+      return '∞';
   }
 }

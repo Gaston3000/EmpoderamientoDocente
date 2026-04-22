@@ -23,21 +23,21 @@ interface TeamSectionProps {
 const GRID: Record<Variant, string> = {
   large: 'grid-cols-1 sm:grid-cols-2 md:grid-cols-2',
   medium: 'grid-cols-2 md:grid-cols-3',
-  small: 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4',
+  small: 'grid-cols-2 md:grid-cols-3',
 };
 
 const GAP: Record<Variant, string> = {
   large: 'gap-x-8 gap-y-10 md:gap-x-10 md:gap-y-12',
-  medium: 'gap-x-6 gap-y-10 md:gap-x-10 md:gap-y-12',
-  small: 'gap-x-5 gap-y-8 md:gap-x-8 md:gap-y-10',
+  medium: 'gap-x-6 gap-y-8 md:gap-x-8 md:gap-y-10',
+  small: 'gap-x-5 gap-y-8 md:gap-x-7 md:gap-y-10',
 };
 
 /** Max width constraint for the grid itself, centered within the section.
- *  Keeps Direccion cards bigger than Lideres but smaller than full-width. */
+ *  Keeps a clear progression: Direccion > Lideres > Facilitación. */
 const GRID_MAX: Record<Variant, string> = {
-  large: 'max-w-[1120px]',
-  medium: '',
-  small: '',
+  large: 'max-w-[760px]',
+  medium: 'max-w-[1000px]',
+  small: 'max-w-[900px]',
 };
 
 export function TeamSection({

@@ -73,6 +73,27 @@
     background: var(--color-ink-muted);
   }
 
+  /* Scrollbar — editorial, within the team modal content column */
+  .modal-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-hairline) transparent;
+  }
+  .modal-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .modal-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .modal-scroll::-webkit-scrollbar-thumb {
+    background: var(--color-hairline);
+    border: 0;
+    border-radius: 999px;
+  }
+  .modal-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--color-ink-muted);
+  }
+
   /* Focus — keyboard accessibility */
   :focus-visible {
     outline: 2px solid var(--color-amber);
