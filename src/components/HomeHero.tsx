@@ -93,14 +93,19 @@ export function HomeHero() {
   return (
     <section
       ref={rootRef}
-      className="relative min-h-[88vh] flex flex-col pt-[104px] pb-14 px-6 md:px-10 lg:px-14 max-w-[1400px] mx-auto overflow-hidden"
+      className="relative min-h-[92vh] md:min-h-[88vh] flex flex-col pt-[92px] md:pt-[104px] pb-14 px-5 md:px-10 lg:px-14 max-w-[1400px] mx-auto overflow-hidden"
     >
       {/* Ambient decorations — math watermark + margen editorial */}
       <div ref={decorRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
         {/* Σ watermark — atmospheric only */}
         <span
           className="math-glyph math-glyph--amber math-glyph--drift-slow"
-          style={{ right: '-3vw', top: '14vh', fontSize: 'clamp(260px, 36vw, 580px)', fontWeight: 300 }}
+          style={{
+            right: '-6vw',
+            top: '18vh',
+            fontSize: 'clamp(220px, 46vw, 580px)',
+            fontWeight: 300,
+          }}
         >
           Σ
         </span>
@@ -208,7 +213,7 @@ export function HomeHero() {
         </div>
 
         {/* Stats row */}
-        <div ref={statsRef} className="pt-6 border-t border-hairline grid grid-cols-2 md:grid-cols-4 gap-y-6">
+        <div ref={statsRef} className="pt-6 border-t border-hairline grid grid-cols-2 md:grid-cols-4 gap-x-5 md:gap-x-0 gap-y-6">
           {STATS.map((stat, i) => (
             <div key={i} className="flex flex-col gap-1">
               <span

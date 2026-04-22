@@ -114,7 +114,7 @@ export function Hero() {
   return (
     <section
       ref={rootRef}
-      className="relative min-h-[88vh] flex flex-col pt-[104px] pb-14 px-6 md:px-10 lg:px-14 max-w-[1400px] mx-auto overflow-hidden"
+      className="relative min-h-[92vh] md:min-h-[88vh] flex flex-col pt-[92px] md:pt-[104px] pb-14 px-5 md:px-10 lg:px-14 max-w-[1400px] mx-auto overflow-hidden"
     >
       {/* Ambient π — editorial watermark */}
       <span
@@ -159,9 +159,9 @@ export function Hero() {
 
       <h1
         ref={headlineRef}
-        className="relative z-10 font-display font-light leading-[1.04] text-ink max-w-[30ch] mb-10"
+        className="relative z-10 font-display font-light leading-[1.04] text-ink max-w-[30ch] mb-8 md:mb-10"
         style={{
-          fontSize: 'clamp(26px, 5vw, 72px)',
+          fontSize: 'clamp(30px, 5vw, 72px)',
           letterSpacing: '-0.012em',
         }}
       >
@@ -215,10 +215,10 @@ export function Hero() {
         })}
       </h1>
 
-      <div className="relative z-10 mt-auto space-y-8">
+      <div className="relative z-10 mt-auto space-y-7 md:space-y-8">
         <p
           ref={leadRef}
-          className="font-body text-[16px] md:text-[17.5px] leading-[1.6] text-ink-muted max-w-[58ch]"
+          className="font-body text-[15px] md:text-[17.5px] leading-[1.6] text-ink-muted max-w-[58ch]"
         >
           Empoderamiento Docente es una{' '}
           <strong className="font-medium text-ink">consultora académica</strong> dedicada a la{' '}
@@ -234,14 +234,14 @@ export function Hero() {
 
         <div
           ref={metaRef}
-          className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pt-6 border-t border-hairline"
+          className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 md:gap-6 pt-5 md:pt-6 border-t border-hairline"
         >
-          <div className="flex items-center gap-5 flex-wrap">
+          <div className="flex items-center gap-4 md:gap-5 flex-wrap">
             <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-ink-muted">
               14 especialistas
             </span>
             <span className="h-3 w-px bg-hairline" aria-hidden="true" />
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 md:gap-2">
               {COUNTRY_DOTS.map((c) => (
                 <span
                   key={c.code}

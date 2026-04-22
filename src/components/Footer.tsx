@@ -36,22 +36,22 @@ export function Footer() {
         Σ
       </span>
 
-      <div className="relative max-w-[1400px] mx-auto px-6 md:px-10 lg:px-14 py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-10 items-end">
+      <div className="relative max-w-[1400px] mx-auto px-5 md:px-10 lg:px-14 py-12 md:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-10 md:items-end">
           <div className="space-y-5">
-            <Logo size={56} tone="light" animate={false} />
-            <p className="font-display text-[22px] md:text-[26px] leading-[1.25] text-paper max-w-[28ch] font-light">
+            <Logo size={52} tone="light" animate={false} />
+            <p className="font-display text-[20px] md:text-[26px] leading-[1.25] text-paper max-w-[28ch] font-light">
               Formación docente en enseñanza de matemática,
               <span className="italic text-amber"> con raíz latinoamericana.</span>
             </p>
           </div>
 
           <div className="space-y-5 md:text-right">
-            <div className="flex flex-wrap md:justify-end gap-x-5 gap-y-2">
+            <div className="flex flex-wrap md:justify-end gap-x-4 md:gap-x-5 gap-y-2">
               {['Argentina', 'México', 'Chile', 'Colombia', 'Costa Rica'].map((c) => (
                 <span
                   key={c}
-                  className="font-mono text-[10px] uppercase tracking-[0.22em] text-paper/70"
+                  className="font-mono text-[9.5px] md:text-[10px] uppercase tracking-[0.22em] text-paper/70"
                 >
                   {c}
                 </span>
@@ -63,11 +63,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-paper/10 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-paper/50">
+        <div className="mt-10 md:mt-12 pt-6 border-t border-paper/10 flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-3">
+          <p className="font-mono text-[9.5px] md:text-[10px] uppercase tracking-[0.22em] text-paper/50">
             © 2026 Empoderamiento Docente
           </p>
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-paper/50">
+          <p className="font-mono text-[9.5px] md:text-[10px] uppercase tracking-[0.22em] text-paper/50">
             Hecho con rigor editorial
           </p>
         </div>

@@ -49,7 +49,7 @@ export function HomeServicios() {
   return (
     <section
       id="servicios"
-      className="relative border-t border-hairline py-24 md:py-32 px-6 md:px-10 lg:px-14 max-w-[1400px] mx-auto overflow-hidden"
+      className="relative border-t border-hairline py-20 md:py-32 px-5 md:px-10 lg:px-14 max-w-[1400px] mx-auto overflow-hidden"
     >
       {/* Graph paper backdrop — muy sutil */}
       <div
@@ -67,7 +67,7 @@ export function HomeServicios() {
       />
 
       {/* Header row */}
-      <div className="relative z-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
+      <div className="relative z-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-14">
         <div>
           <div className="flex items-center gap-4 mb-5">
             <div className="h-px w-8 bg-amber" aria-hidden="true" />
@@ -81,7 +81,7 @@ export function HomeServicios() {
           >
             Líneas de trabajo.
           </h2>
-          <p className="font-body text-[14.5px] leading-[1.75] text-ink-muted mt-5 max-w-[46ch]">
+          <p className="font-body text-[14px] md:text-[14.5px] leading-[1.7] md:leading-[1.75] text-ink-muted mt-5 max-w-[46ch]">
             Cuatro formatos complementarios para sostener procesos docentes, desde la
             inmersión intensiva hasta la formación asincrónica con seguimiento.
           </p>
@@ -100,14 +100,14 @@ export function HomeServicios() {
           <a
             key={s.num}
             href={s.href}
-            className="group relative bg-paper p-8 flex flex-col gap-6 overflow-hidden hover:bg-paper-deep transition-colors duration-300"
+            className="group relative bg-paper p-6 md:p-8 flex flex-col gap-5 md:gap-6 overflow-hidden hover:bg-paper-deep transition-colors duration-300"
           >
             {/* Pedagogical decoration — subtle, shifts on hover */}
             <div
               aria-hidden="true"
               className="absolute right-4 top-10 text-ink pointer-events-none transition-all duration-500 group-hover:opacity-[0.10] group-hover:-translate-y-1 group-hover:translate-x-1"
               style={{
-                width: 'clamp(72px, 6vw, 96px)',
+                width: 'clamp(64px, 6vw, 96px)',
                 opacity: 0.045,
               }}
             >
@@ -123,15 +123,15 @@ export function HomeServicios() {
             </span>
 
             <div className="relative z-10 flex-1 space-y-3">
-              <h3 className="font-display font-light text-ink text-[18px] leading-[1.25]">
+              <h3 className="font-display font-light text-ink text-[17px] md:text-[18px] leading-[1.25]">
                 {s.title}
               </h3>
-              <p className="font-body text-[13px] leading-[1.7] text-ink-muted">
+              <p className="font-body text-[12.5px] md:text-[13px] leading-[1.7] text-ink-muted">
                 {s.desc}
               </p>
             </div>
 
-            <div className="relative z-10 flex items-end justify-between">
+            <div className="relative z-10 flex items-end justify-between gap-3">
               <div className="flex flex-wrap gap-1.5">
                 {s.tags.map((tag) => (
                   <span
@@ -143,7 +143,7 @@ export function HomeServicios() {
                 ))}
               </div>
               <span
-                className="font-mono text-[11px] text-ink-muted group-hover:text-amber group-hover:translate-x-1 transition-all duration-300"
+                className="font-mono text-[11px] text-ink-muted group-hover:text-amber group-hover:translate-x-1 transition-all duration-300 shrink-0"
                 aria-hidden="true"
               >
                 →

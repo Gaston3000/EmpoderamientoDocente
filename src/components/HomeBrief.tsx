@@ -2,7 +2,7 @@ import { ChalkboardTeacher, CircleDiagram } from './HomeDecor';
 
 export function HomeBrief() {
   return (
-    <section className="relative border-t border-hairline py-24 md:py-32 px-6 md:px-10 lg:px-14 max-w-[1400px] mx-auto overflow-hidden">
+    <section className="relative border-t border-hairline py-20 md:py-32 px-5 md:px-10 lg:px-14 max-w-[1400px] mx-auto overflow-hidden">
       {/* Ambient ∫ glyph */}
       <span
         className="math-glyph math-glyph--drift-slow"
@@ -12,7 +12,7 @@ export function HomeBrief() {
         ∫
       </span>
 
-      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24 items-center">
+      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center">
         {/* Text column */}
         <div>
           <div className="flex items-center gap-4 mb-6">
@@ -22,26 +22,26 @@ export function HomeBrief() {
             </span>
           </div>
           <h2
-            className="font-display font-light text-ink leading-[1.08] mb-7"
+            className="font-display font-light text-ink leading-[1.08] mb-6 md:mb-7"
             style={{ fontSize: 'clamp(26px, 3.5vw, 46px)', letterSpacing: '-0.012em' }}
           >
             Un equipo que nació<br />
             de una <em>pregunta incómoda.</em>
           </h2>
           <div className="space-y-4 mb-8">
-            <p className="font-body text-[15px] leading-[1.75] text-ink-muted">
+            <p className="font-body text-[14.5px] md:text-[15px] leading-[1.7] md:leading-[1.75] text-ink-muted">
               Nacemos del PIDPDM — Programa Interdisciplinario para el Desarrollo Profesional
               Docente en Matemáticas del Cinvestav-IPN. Desde 2010, trabajamos en la
               intersección entre la investigación y el aula.
             </p>
-            <p className="font-body text-[15px] leading-[1.75] text-ink-muted">
+            <p className="font-body text-[14.5px] md:text-[15px] leading-[1.7] md:leading-[1.75] text-ink-muted">
               Investigamos con los docentes, no sobre ellos. El conocimiento que producimos
               regresa al aula donde fue generado.
             </p>
           </div>
 
           {/* Micro data strip */}
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-3 mb-10 pt-5 border-t border-hairline">
+          <div className="flex flex-wrap items-center gap-x-7 md:gap-x-8 gap-y-3 mb-10 pt-5 border-t border-hairline">
             <div>
               <span className="font-display italic text-ink text-[22px] leading-none">2010</span>
               <p className="font-mono text-[8.5px] uppercase tracking-[0.22em] text-ink-muted mt-1">Origen · México</p>
@@ -117,15 +117,15 @@ export function HomeBrief() {
             </figcaption>
           </figure>
 
-          {/* Floating quote card — kept, slightly refined */}
-          <div className="absolute -bottom-8 -right-4 md:-right-8 bg-ink text-paper p-6 max-w-[260px] shadow-[0_20px_60px_-18px_rgba(10,10,10,0.45)]">
+          {/* Floating quote card — on desktop flota sobre la figura; en mobile queda alineado debajo a la derecha */}
+          <div className="relative mt-6 ml-auto w-[min(88%,280px)] md:absolute md:mt-0 md:-bottom-8 md:-right-8 md:w-auto md:max-w-[260px] bg-ink text-paper p-5 md:p-6 shadow-[0_20px_60px_-18px_rgba(10,10,10,0.45)]">
             <span
-              className="font-display italic text-amber text-[34px] leading-none block mb-2"
+              className="font-display italic text-amber text-[32px] md:text-[34px] leading-none block mb-2"
               aria-hidden="true"
             >
               "
             </span>
-            <p className="font-body text-[13px] leading-[1.65] text-paper/80">
+            <p className="font-body text-[12.5px] md:text-[13px] leading-[1.65] text-paper/80">
               Los docentes que entienden el por qué de la matemática enseñan de manera
               radicalmente distinta.
             </p>

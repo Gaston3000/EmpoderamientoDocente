@@ -103,7 +103,7 @@ export function TeamSection({
         </span>
       )}
       <SectionHeader number={number} chapter={chapter} title={title} subtitle={subtitle} />
-      <div className="relative z-10 px-6 md:px-10 lg:px-14 max-w-[1400px] mx-auto mt-10 md:mt-14 pb-16 md:pb-20">
+      <div className="relative z-10 px-5 md:px-10 lg:px-14 max-w-[1400px] mx-auto mt-8 md:mt-14 pb-14 md:pb-20">
         <div
           ref={gridRef}
           className={`grid ${GRID[variant]} ${GAP[variant]} ${GRID_MAX[variant]} mx-auto`}

@@ -50,7 +50,7 @@ export function HomePilares() {
   return (
     <section
       id="pilares"
-      className="relative py-24 md:py-32 px-6 md:px-10 lg:px-14 max-w-[1400px] mx-auto overflow-hidden"
+      className="relative py-20 md:py-32 px-5 md:px-10 lg:px-14 max-w-[1400px] mx-auto overflow-hidden"
     >
       {/* Ambient glyph */}
       <span
@@ -77,7 +77,7 @@ export function HomePilares() {
       </div>
 
       {/* Header — 2-column editorial composition */}
-      <div className="relative z-10 mb-16 md:mb-20 grid grid-cols-12 gap-8 md:gap-12 items-end">
+      <div className="relative z-10 mb-12 md:mb-20 grid grid-cols-12 gap-10 md:gap-12 items-end">
         {/* Left: eyebrow + heading */}
         <div className="col-span-12 md:col-span-7">
           <div className="flex items-center gap-4 mb-6">
@@ -94,7 +94,7 @@ export function HomePilares() {
             <br />
             <em>nuestro trabajo.</em>
           </h2>
-          <p className="font-body text-[15px] leading-[1.7] text-ink-muted mt-6 max-w-[46ch]">
+          <p className="font-body text-[14.5px] md:text-[15px] leading-[1.7] text-ink-muted mt-6 max-w-[46ch]">
             <strong className="font-medium text-ink">Más de una década</strong> construyendo metodologías que{' '}
             conectan la <strong className="font-medium text-ink">investigación matemática</strong> con la{' '}
             <strong className="font-medium text-ink">práctica docente real</strong>.
@@ -102,7 +102,7 @@ export function HomePilares() {
         </div>
 
         {/* Right: manifiesto — editorial pull quote */}
-        <aside className="col-span-12 md:col-span-5 md:col-start-8 relative md:pl-8 md:border-l border-hairline">
+        <aside className="col-span-12 md:col-span-5 md:col-start-8 relative pt-8 md:pt-0 border-t md:border-t-0 md:pl-8 md:border-l border-hairline">
           <div className="flex items-center gap-3 mb-4">
             <span className="font-mono text-[9px] uppercase tracking-[0.28em] text-ink-muted">
               Manifiesto · 01
@@ -125,45 +125,48 @@ export function HomePilares() {
 
       {/* Pilares */}
       <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-0 border-t border-hairline">
-        {PILARES.map((p, i) => (
-          <div
-            key={p.num}
-            className={`group py-10 pr-10 relative ${i < PILARES.length - 1 ? 'md:border-r border-hairline' : ''} ${i > 0 ? 'md:pl-10' : ''}`}
-          >
-            {/* Faint illustration backdrop for each pillar */}
+        {PILARES.map((p, i) => {
+          const isLast = i === PILARES.length - 1;
+          return (
             <div
-              aria-hidden="true"
-              className="absolute right-8 md:right-10 top-8 text-ink pointer-events-none transition-opacity duration-500 group-hover:opacity-[0.08]"
-              style={{ width: 'clamp(64px, 6vw, 92px)', opacity: 0.04 }}
+              key={p.num}
+              className={`group py-9 md:py-10 md:pr-10 relative ${!isLast ? 'border-b md:border-b-0 md:border-r border-hairline' : ''} ${i > 0 ? 'md:pl-10' : ''}`}
             >
-              {p.icon}
-            </div>
-
-            <div className="relative z-10 max-w-[34ch]">
-              <div className="flex items-baseline gap-4 mb-6">
-                <span
-                  className="font-display font-light italic text-ink/12 leading-none"
-                  style={{ fontSize: 'clamp(52px, 6vw, 80px)' }}
-                  aria-hidden="true"
-                >
-                  {p.num}
-                </span>
-                <span className="font-mono text-[8.5px] uppercase tracking-[0.22em] text-ink-muted">
-                  {p.tag}
-                </span>
-              </div>
-              <h3
-                className="font-display font-light text-ink mb-4 leading-[1.2]"
-                style={{ fontSize: 'clamp(18px, 1.8vw, 24px)' }}
+              {/* Faint illustration backdrop for each pillar */}
+              <div
+                aria-hidden="true"
+                className="absolute right-0 md:right-10 top-8 text-ink pointer-events-none transition-opacity duration-500 group-hover:opacity-[0.08]"
+                style={{ width: 'clamp(60px, 6vw, 92px)', opacity: 0.04 }}
               >
-                {p.title}
-              </h3>
-              <p className="font-body text-[14px] leading-[1.75] text-ink-muted">
-                {p.text}
-              </p>
+                {p.icon}
+              </div>
+
+              <div className="relative z-10 max-w-[34ch] pr-20 md:pr-0">
+                <div className="flex items-baseline gap-4 mb-5 md:mb-6">
+                  <span
+                    className="font-display font-light italic text-ink/12 leading-none"
+                    style={{ fontSize: 'clamp(48px, 6vw, 80px)' }}
+                    aria-hidden="true"
+                  >
+                    {p.num}
+                  </span>
+                  <span className="font-mono text-[8.5px] uppercase tracking-[0.22em] text-ink-muted">
+                    {p.tag}
+                  </span>
+                </div>
+                <h3
+                  className="font-display font-light text-ink mb-3 md:mb-4 leading-[1.2]"
+                  style={{ fontSize: 'clamp(18px, 1.8vw, 24px)' }}
+                >
+                  {p.title}
+                </h3>
+                <p className="font-body text-[13.5px] md:text-[14px] leading-[1.75] text-ink-muted">
+                  {p.text}
+                </p>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

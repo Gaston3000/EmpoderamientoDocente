@@ -117,7 +117,7 @@ export function SectionHeader({ number, chapter, title, subtitle }: SectionHeade
   return (
     <div
       ref={rootRef}
-      className="pt-14 md:pt-20 px-6 md:px-10 lg:px-14 max-w-[1400px] mx-auto"
+      className="pt-14 md:pt-20 px-5 md:px-10 lg:px-14 max-w-[1400px] mx-auto"
     >
       <div className="grid grid-cols-[1fr_auto] gap-4 md:gap-8 items-end">
         <div className="space-y-3 md:space-y-4 min-w-0">
@@ -134,7 +134,7 @@ export function SectionHeader({ number, chapter, title, subtitle }: SectionHeade
           <h2
             ref={titleRef}
             className="font-display font-normal leading-[0.95] text-ink"
-            style={{ fontSize: 'clamp(40px, 6.4vw, 88px)', letterSpacing: '-0.015em' }}
+            style={{ fontSize: 'clamp(34px, 6.4vw, 88px)', letterSpacing: '-0.015em' }}
           >
             {words.map((w, i) => (
               <span
@@ -153,7 +153,7 @@ export function SectionHeader({ number, chapter, title, subtitle }: SectionHeade
           {subtitle && (
             <p
               ref={subtitleRef}
-              className="font-body italic text-[14px] md:text-[15px] text-ink-muted max-w-[40ch] pt-1"
+              className="font-body italic text-[13.5px] md:text-[15px] text-ink-muted max-w-[40ch] pt-1"
             >
               {subtitle}
             </p>
@@ -177,7 +177,7 @@ export function SectionHeader({ number, chapter, title, subtitle }: SectionHeade
 
       <div
         ref={ruleRef}
-        className="mt-8 md:mt-10 h-px bg-rule origin-left"
+        className="mt-7 md:mt-10 h-px bg-rule origin-left"
       />
     </div>
   );
